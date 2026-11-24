@@ -121,7 +121,11 @@ def collect_evidence(
             gateway,
             "/v1/chat/completions",
             method="POST",
-            body={"model": "ollama/doctor-invalid-model", "messages": [], "max_tokens": 1},
+            # A valid message is required: Bifrost may reject an empty list
+            # during parsing, before its authentication middleware runs.
+            body={"model": "ollama/doctor-invalid-model",
+                  "messages": [{"role": "user", "content": "Crocodile authentication diagnostic"}],
+                  "max_tokens": 1},
         )
         evidence["gateway"]["inference_auth"] = code in (401, 403)
         if not evidence["gateway"]["inference_auth"]:

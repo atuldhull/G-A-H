@@ -1,0 +1,36 @@
+{
+  "framework": {
+    "pricing": {
+      "pricing_url": "file:///app/local/pricing.json",
+      "model_parameters_url": "file:///app/local/model-parameters.json"
+    }
+  },
+  "client": {
+    "enable_logging": true,
+    "disable_content_logging": true,
+    "enforce_auth_on_inference": true,
+    "allow_direct_keys": false,
+    "logging_headers": ["x-request-id", "x-bf-session-id", "x-crocodile-request-id", "x-crocodile-payload-sha256"]
+  },
+  "providers": {
+    "ollama": {
+      "keys": [{
+        "name": "ollama-local", "value": "", "models": ["qwen2.5-coder:7b"], "weight": 1,
+        "ollama_key_config": {"url": "http://127.0.0.1:11434"}
+      }],
+      "network_config": {"max_retries": 0, "default_request_timeout_in_seconds": 300}
+    }
+  },
+  "governance": {
+    "auth_config": {
+      "is_enabled": true,
+      "admin_username": "local-operator",
+      "admin_password": "env.BF_ADMIN_PASSWORD",
+      "disable_auth_on_inference": false
+    },
+    "virtual_keys": [{
+      "id": "crocodile-local", "name": "crocodile-local", "value": "env.BF_VK_LOCAL", "is_active": true,
+      "provider_configs": [{"provider": "ollama", "allowed_models": ["qwen2.5-coder:7b"], "key_ids": ["*"], "weight": 1}]
+    }]
+  }
+}

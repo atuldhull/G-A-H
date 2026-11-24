@@ -123,8 +123,12 @@ The final inference-admission/routing/adapter run passed 36 tests, and a separat
 forged/cancelled-hold test passed with zero transport calls. Changed-file Ruff,
 Python 3.12 compile/import checks and `git diff --check` passed after these changes.
 
-Live probes on 2026-11-15 returned `ConnectError` for both approved local endpoints:
-Bifrost 127.0.0.1:8080 and Ollama 127.0.0.1:11434. Thus a healthy real Bifrost/Ollama
-deployment and gateway-record export remain unverified here. No live confidential
-audit or healthy deployment is claimed; start/configure those services and the
-trusted exporter, then run doctor and audit with the resulting actual records.
+The earlier 2026-11-15 `ConnectError` probes are superseded by the
+[successful live acceptance](../redteam/evidence/live-acceptance.json). Real local
+Bifrost/Ollama inference and independent gateway-record correlation now pass.
+The local stack, credentials separation, CPU warm-up requirement and repeatable
+operator export/audit commands are documented in [bifrost/local](../bifrost/local/README.md).
+The doctor authentication probe was corrected to send a valid message so request
+parsing cannot mask the authentication result; all 21 routing/security tests pass.
+This scoped live audit does not establish a complete production doctor/ACL or
+independent zero-upstream-call refusal attestation.

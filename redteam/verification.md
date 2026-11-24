@@ -93,12 +93,17 @@ The final corrected numeric-loopback fixture also passed locally on Python 3.12.
 
 ## Remaining external dependencies
 
-[Live dependency probes](evidence/live-dependencies.json): Bifrost
-127.0.0.1:8080 and Ollama 127.0.0.1:11434 both timed out. No real confidential
-model request, independently correlated live gateway audit, live Tavily count or
-live canary-hit claim is made. Task 17 remains blocked until those services and
-an allowed installed local model are available, with gateway request-ID records.
-The synthetic audit passed, but does not close that requirement.
+[Earlier dependency probes](evidence/live-dependencies.json) are historical.
+**Task 17's live routing/audit dependency passed on 15 November 2026.**
+[Actual live acceptance evidence](evidence/live-acceptance.json) records all 11
+checks passing, including a real confidential Ollama inference through Bifrost,
+independent gateway request correlation, refused confidential web/cloud actions,
+and a public-canary block. The audit checked two egress rows and exactly one
+matching gateway record for the successful confidential inference. Client socket
+observations were local-only; this is scoped process evidence, not a machine-wide
+network attestation. The earlier synthetic suite is not used as live proof.
+See the [completion record](../docs/PART3-COMPLETION.md) and
+[local deployment instructions](../bifrost/local/README.md), including CPU warm-up.
 
 The user confirmed feature freeze has not been declared. Task 18 remains pending;
 neither final clip was recorded. [demo-handoff.md](demo-handoff.md) records the

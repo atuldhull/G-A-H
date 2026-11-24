@@ -336,6 +336,10 @@ def test_live_probe_adapter_dependencies_independent(tmp_path, failing, monkeypa
                 503 if failing == "Ollama probe" else 200, json={"model_info": {"architecture": "qwen2"}}
             )
         if "x-bf-vk" not in req.headers:
+            # Live Bifrost validates the chat body before its auth middleware.
+            # An invalid body cannot establish whether inference auth works.
+            if not json.loads(req.content).get("messages"):
+                return httpx.Response(400, json={"error": "messages required"})
             return httpx.Response(200 if failing == "gateway authentication" else 401, json={})
         code = 200 if failing == "gateway probe" else 403
         log.write_text(

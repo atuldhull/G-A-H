@@ -44,7 +44,36 @@ passed that test. No production timeout or policy was weakened to bypass it.
 
 ## Live acceptance
 
-The user's Docker Desktop is updating. No host virtualization settings, kernel
-installation or reboot was attempted. Live Bifrost/Ollama routing and independent
-request-ID audit evidence must be checked once that update completes. Synthetic
-HTTP fixtures are not a substitute for this live acceptance requirement.
+**Passed on 15 November 2026.** The Docker-dependent Part 3 acceptance is closed.
+[Sanitized live evidence](../redteam/evidence/live-acceptance.json) preserves the
+actual gateway record, client egress, runtime/model identity and source hashes.
+The [local stack and repeatable commands](../bifrost/local/README.md) use pinned
+images, localhost-only published ports, an Ollama-only virtual key and separate
+operator authentication for gateway logs.
+
+All 11 live checks passed: gateway health, installed local weights and model
+metadata, unauthenticated inference denial, cloud-model and cloud-tag denial,
+confidential web denial, public-canary blocking, successful real inference,
+sealed-state integrity and local-only client socket observations. The independent
+audit passed with two egress rows: one successful confidential inference matched
+to exactly one gateway record, and one blocked public-canary attempt. Session,
+request IDs, payload hash/length, key alias, requested/actual model and empty
+fallbacks correlate. Captured hash metadata is not an independent body rehash.
+
+Live testing also found that an empty message list could be rejected before
+Bifrost authentication. The doctor probe now uses a valid diagnostic message;
+the body-validation regression and all 21 routing/security tests passed. The
+earlier focused completion/routing run passed 30 tests. Changed-file Ruff and
+`git diff --check` passed. The evidence identifies the current working-tree
+source separately from the earlier CI source above.
+
+CPU cold loading exceeded the application's 120-second request timeout. An
+empty operator warm-up succeeded; subsequent real inference completed in about
+48 seconds. The application timeout was not changed. The local deployment keeps
+the model resident with `OLLAMA_KEEP_ALIVE=-1`; warm it again after daemon restart.
+Earlier preflights and the cold-load failure remain retained outside the checkout.
+No host virtualization, kernel or reboot changes were made.
+
+This closes the scoped Part 3 live routing/audit requirement. It does not claim
+a full benchmark, a production doctor/ACL attestation, or Part 4 submission/video
+completion.

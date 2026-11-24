@@ -1,0 +1,31 @@
+name: crocodile-local
+services:
+  bifrost:
+    image: maximhq/bifrost@sha256:5ec9873acaf1687556b6e4dd854b92b539d9debf87a5a683b66338648b84d3c8
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:11434:11434"
+    environment:
+      BF_VK_LOCAL: ${BF_VK_LOCAL:?Set a random local virtual key}
+      BF_ADMIN_PASSWORD: ${BF_ADMIN_PASSWORD:?Set a random admin password}
+    volumes:
+      - bifrost-data:/app/data
+      - ./config.json:/app/data/config.json:ro
+      - ./pricing.json:/app/local/pricing.json:ro
+      - ./model-parameters.json:/app/local/model-parameters.json:ro
+    restart: unless-stopped
+  ollama:
+    image: alpine/ollama@sha256:b4812f484960846fa3218f642c3f43ec899ecb2d758d1d0737bc035096f08be6
+    network_mode: service:bifrost
+    environment:
+      OLLAMA_HOST: "0.0.0.0:11434"
+      OLLAMA_CONTEXT_LENGTH: "32768"
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_KEEP_ALIVE: "-1"
+    volumes:
+      - ollama-data:/root/.ollama
+    restart: unless-stopped
+volumes:
+  bifrost-data:
+  ollama-data:
